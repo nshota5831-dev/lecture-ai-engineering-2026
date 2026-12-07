@@ -7,6 +7,9 @@
 - STEP 3 の plan の最後の行：`Plan: 36 to add, 0 to change, 0 to destroy.`
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
+<details>
+<summary>Lambda の作成計画を表示</summary>
+
 ```text
   # aws_lambda_function.chat will be created
   + resource "aws_lambda_function" "chat" {
@@ -57,16 +60,23 @@
     }
 ```
 
+</details>
+
 - STEP 4 の apply の最後の行：`Apply complete! Resources: 36 added, 0 changed, 0 destroyed.`
 - STEP 4 の `cloudfront_distribution_id`：`E3PGLATCSAAOQJ`
 - STEP 5 のログイン前の API の結果（`curl` の 1 行目）：`HTTP/2 401`
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
+
+<details>
+<summary>Lambda の実行ログを表示（3行）</summary>
 
 ```text
 2026-12-07T03:04:10.569000+00:00 2026/12/07/[$LATEST]c267aaf24ba74cd4bbcad8e77c70d0a9 Using model: us.amazon.nova-lite-v1:0
 2026-12-07T03:04:11.258000+00:00 2026/12/07/[$LATEST]c267aaf24ba74cd4bbcad8e77c70d0a9 Bedrock response: {"output": {"message": {"content": [{"text": "Terraformの`plan`はインフラストラクチャの変更をシミュレートし、`apply`は変更を実行する操作です。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 19, "outputTokens": 31, "totalTokens": 50, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
 2026-12-07T03:04:11.269000+00:00 2026/12/07/[$LATEST]c267aaf24ba74cd4bbcad8e77c70d0a9 REPORT RequestId: 90b39b25-e256-43cb-a732-e10eada0d593	Duration: 2429.47 ms	Billed Duration: 2784 ms	Memory Size: 128 MB	Max Memory Used: 90 MB	Init Duration: 353.90 ms
 ```
+
+</details>
 
 - 気づき・疑問：画面に出た回答が、CloudWatchのログにも全文残っていた。今回の設定では7日間、ログを読める人にも同じ回答が見える。応答の遅さを調べるだけなら、本文まで残さず、実行時間とトークン数を記録すればよさそうだ。
 
